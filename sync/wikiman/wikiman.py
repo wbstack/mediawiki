@@ -38,6 +38,8 @@ with open(GITHUB_TOKEN_FILE, "r") as filehandler:
 
 github_client = Github(auth=Auth.Token(token))
 
+remove_patches_reminder: List[str] = []
+
 def get_mediawiki_branch_from_version(version: str) -> str:
     return f"REL{version.replace('.', '_')}"
 
@@ -49,8 +51,11 @@ def get_github_url_from_ref(github: Github, ref: str, repository: str):
     return f"https://codeload.github.com/{repository}/zip/{commit.sha}"
 
 def should_keep_patch(details: Dict[str, Any], patch_url: str) -> bool:
-    if arguments.patches != 'prompt':
-        return arguments.patches == 'keep'
+    if arguments.patches == 'drop':
+        remove_patches_reminder.append(patch_url)
+        return False
+    if arguments.patches == 'keep':
+        return True
 
     name = details['name']
     repository = f" ({details['repoName']})" if 'repoName' in details else ''
@@ -67,9 +72,16 @@ def should_keep_patch(details: Dict[str, Any], patch_url: str) -> bool:
 
     while True:
         answer = input("Keep this patch? [y/n]: ").strip().lower()
-        if answer in ('y', 'n'):
-            return answer == 'y'
-        print("Please answer 'y' or 'n'.")
+
+        if answer in ('n', 'no'):
+            remove_patches_reminder.append(patch_url)
+            return False
+
+        if answer in ('y', 'yes'):
+            return True
+
+        print("Invalid input! Please answer 'y'/'yes' or 'n'/'no'.")
+
 
 def make_artifact_entry(details: Dict[str, Any], extra_remove: List[str]) -> Dict[str, Any]:
     name: str = details['name']
@@ -127,3 +139,12 @@ output += [
 # write out to the lock.yaml file
 with open(DESTINATION_YAMLFILE, 'w') as outfile:
     yaml.dump(output, outfile, sort_keys=False, Dumper=FixedIndentingDumper, default_flow_style=False)
+
+print()
+print(f"SUCCESS: {DESTINATION_YAMLFILE} has been updated")
+
+if remove_patches_reminder:
+    print()
+    print(f"REMINDER! Remove the following patches from {SOURCE_YAMLFILE}:")
+    for patch in remove_patches_reminder:
+        print(f"    {patch}")
