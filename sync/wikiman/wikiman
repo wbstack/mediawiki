@@ -1,14 +1,26 @@
-#!/usr/bin/env sh
+#!/usr/bin/env bash
+set -euo pipefail
 
-if [ -z "$1" ]; then
-    echo "Usage: $0 <target> [wikiman options]"
+if [ "$#" -lt 1 ]; then
+    echo "Usage: $0 [wikiman options] <target>"
     exit 1
 fi
 
-BASEDIR=$(cd `dirname "$0"` && pwd)
-TARGETDIR=$(realpath "$1")
-shift
-cd "${BASEDIR}"
+BASE_DIR=$(cd "$(dirname "$0")" && pwd)
+TARGET_DIR=$(realpath "${@: -1}")
+# Collect all arguments except the last (<target>) into an array:
+#   * ${parameter:offset:length} selects a slice of the positional parameters
+#   * @ means all args
+#   * 1 starts at the first arg (0 is all args)
+#   * $# is the argument count; subtract 1 to exclude the final <target> argument
+#   * Double quotes preserve spaces and empty arguments
+#   * OPTIONS=(...) assigns the result to an array
+OPTIONS=("${@:1:$#-1}")
+cd "${BASE_DIR}"
 
-docker build --tag wbstack/mediawiki/wikiman:0.0.1 --file wikiman.Dockerfile .
-docker run --rm --interactive -u $(id -u ${USER}):$(id -g ${USER}) -v $TARGETDIR:$TARGETDIR --env PYTHONUNBUFFERED=1 wbstack/mediawiki/wikiman:0.0.1 ${TARGETDIR} "$@"
+docker build --tag wbstack/mediawiki/wikiman:latest --file wikiman.Dockerfile .
+docker run --rm --interactive \
+    --user "$(id -u)":"$(id -g)" \
+    --volume "$TARGET_DIR":"$TARGET_DIR" \
+    --env PYTHONUNBUFFERED=1 \
+    wbstack/mediawiki/wikiman:latest "${OPTIONS[@]}" "${TARGET_DIR}"
