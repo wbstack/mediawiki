@@ -6,7 +6,10 @@
 			"Toliño"
 		]
 	},
-	"stopforumspam-blocked": "Bloqueouse a edición desde o seu enderezo IP ($1), dado que recentemente se utilizou para incluír spam a sitios web.",
-	"stopforumspam-desc": "Integración con [https://stopforumspam.com/ stopforumspam.com]",
-	"stopforumspam-is-blocked": "O enderezo IP <strong>[https://stopforumspam.com/ipcheck/$1 $1]</strong> foi bloqueado por publicar spam."
+	"abusefilter-edit-builder-vars-sfs-blocked": "Se o enderezo IP está bloqueado utilizando a lista de stopforumspam.com ($1)",
+	"action-sfsblock-bypass": "ignorar as restricións de IP emitidas pola extensión StopForumSpam",
+	"right-sfsblock-bypass": "Ignorar as restricións de IP emitidas pola extensión StopForumSpam",
+	"stopforumspam-blocked": "Restrinxiuse a edición desde o teu enderezo IP ($1), dado que se utilizou recentemente para incluír spam a sitios web.",
+	"stopforumspam-desc": "Integración con stopforumspam.com",
+	"stopforumspam-is-blocked": "O enderezo IP $1 está restrinxido por publicar spam. Para obter máis información, podes premer na seguinte ligazón <strong>externa</strong>: <strong>[https://stopforumspam.com/ipcheck/$1 $1]</strong>. Ao facelo, abandonarás {{SITENAME}} para visitar stopforumspam.com, que pode recibir datos do teu dispositivo. Revisa a súa [https://www.stopforumspam.com/privacy política de privacidade], o seu [https://www.stopforumspam.com/gdpr regulamento xeral de protección de datos] e os seus [https://www.stopforumspam.com/legal termos de uso]."
 }

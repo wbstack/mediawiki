@@ -18,20 +18,20 @@
  * @file
  */
 
-namespace MediaWiki\StopForumSpam;
+namespace MediaWiki\Extension\StopForumSpam;
 
-use BagOStuff;
 use DomainException;
-use IStoreKeyEncoder;
 use MediaWiki\Http\HttpRequestFactory;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\MediaWikiServices;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
 use RuntimeException;
-use WANObjectCache;
 use Wikimedia\IPSet;
 use Wikimedia\IPUtils;
+use Wikimedia\ObjectCache\BagOStuff;
+use Wikimedia\ObjectCache\IStoreKeyEncoder;
+use Wikimedia\ObjectCache\WANObjectCache;
 
 /**
  * @internal
@@ -240,7 +240,7 @@ class DenyListManager {
 		$ipList = [];
 
 		while ( !feof( $fh ) ) {
-			$ipData = fgetcsv( $fh, 4096, ',', '"' );
+			$ipData = fgetcsv( $fh, 4096, ',', '"', "\\" );
 			if ( $ipData === false ) {
 				break;
 			}
@@ -284,6 +284,12 @@ class DenyListManager {
 		// See also: T262443, T265628.
 		if ( defined( 'MW_PHPUNIT_TEST' ) ) {
 			$filePath = dirname( __DIR__ ) . '/tests/phpunit/sample_denylist_all.txt';
+			return $this->fetchFlatDenyListHexIpsLocal( $filePath );
+		}
+
+		// T353001 - this should be an ok way to determine that we're in a quibble context
+		if ( getenv( 'ZUUL_PROJECT' ) && getenv( 'MW_INSTALL_PATH' ) ) {
+			$filePath = getenv( 'MW_INSTALL_PATH' ) . '/extensions/StopForumSpam/tests/phpunit/sample_denylist_all.txt';
 			return $this->fetchFlatDenyListHexIpsLocal( $filePath );
 		}
 
@@ -337,7 +343,7 @@ class DenyListManager {
 
 			$rows++;
 
-			$ipData = str_getcsv( $line );
+			$ipData = str_getcsv( $line, ",", "\"", "\\" );
 			$ip = (string)$ipData[0];
 			$score = (int)$ipData[1];
 
@@ -373,7 +379,7 @@ class DenyListManager {
 	 * @return string
 	 */
 	private function fetchRemoteFile( string $fileUrl, array $httpOptions ): string {
-		$req = $this->http->create( $fileUrl, $httpOptions );
+		$req = $this->http->create( $fileUrl, $httpOptions, __METHOD__ );
 
 		$status = $req->execute();
 		if ( !$status->isOK() ) {

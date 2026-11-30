@@ -11,7 +11,7 @@
 	"license-name": "GPL-2.0-or-later",
 	"type": "antispam",
 	"requires": {
-		"MediaWiki": ">= 1.36.0"
+		"MediaWiki": ">= 1.43"
 	},
 	"AvailableRights": [
 		"sfsblock-bypass"
@@ -26,15 +26,24 @@
 			"i18n"
 		]
 	},
+	"RawHtmlMessages": [
+		"stopforumspam-is-blocked"
+	],
 	"AutoloadNamespaces": {
-		"MediaWiki\\StopForumSpam\\": "includes/"
+		"MediaWiki\\Extension\\StopForumSpam\\": "includes/"
 	},
 	"HookHandlers": {
 		"abusefilter": {
-			"class": "MediaWiki\\StopForumSpam\\AbuseFilterHookHandler"
+			"class": "MediaWiki\\Extension\\StopForumSpam\\AbuseFilterHookHandler",
+			"services": [
+				"MainConfig"
+			]
 		},
 		"hooks": {
-			"class": "MediaWiki\\StopForumSpam\\Hooks"
+			"class": "MediaWiki\\Extension\\StopForumSpam\\Hooks",
+			"services": [
+				"MainConfig"
+			]
 		}
 	},
 	"Hooks": {
@@ -49,7 +58,7 @@
 			"value": false
 		},
 		"SFSIPListLocation": {
-			"value": "https://www.stopforumspam.com/downloads/listed_ip_30_ipv46_all.gz"
+			"value": "tests/phpunit/sample_denylist_all.txt"
 		},
 		"SFSValidateIPListLocationMD5": {
 			"value": false

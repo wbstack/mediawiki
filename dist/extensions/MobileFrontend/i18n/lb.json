@@ -147,7 +147,7 @@
 	"mobile-frontend-watchlist-filter-talk": "Diskussioun",
 	"mobile-frontend-watchlist-more": "méi",
 	"mobile-frontend-user-page-no-owner-page-yet": "Dir hutt nach keng Benotzersäit",
-	"mobile-frontend-user-page-no-page-yet": "Keng Benotzersäit fir {{GENDER:$1:de(n) $1|d'$1|de Benotzer $1}}",
+	"mobile-frontend-user-page-no-page-yet": "Keng Benotzersäit fir {{GENDER:$1|de(n) $1|d'$1|de Benotzer $1}}",
 	"mobile-frontend-user-page-describe-yourself": "Dir kënnt Iech selwer beschreiwe fir Iech aneren $1 op Ärer Benotzersäit virzestellen",
 	"mobile-frontend-user-page-describe-yourself-editors": "Auteuren",
 	"mobile-frontend-user-page-desired-action": "Dës Säit sollt vum $1 ugeluecht a geännert ginn",
@@ -183,5 +183,7 @@
 	"mobile-frontend-amc-outreach-enabled-message": "Den erweiderte Modus ass elo aktivéiert. Dir kënnt en an Ären Astellungen desaktivéieren.",
 	"mobile-frontend-amc-outreach-dismissed-message": "Dir kënnt den erweiderte Modus zu all Moment an Ären Astellungen aktivéieren.",
 	"mobile-frontend-beta-only": "Funktioun nëmmen am Beta-Modus disponibel",
+	"mobile-frontend-console-recruit": "Gitt méi doriwwer gewuer, wéi mir eise mobille Site opbauen, ënner https\n://\nwww.mediawiki.org/wiki/Special:MyLanguage/Extension:MobileFrontend",
+	"mobile-frontend-special-pages-pref": "Spezialsäiten op mobillen Apparaten optiméieren a vereinfachen (recommandéiert)",
 	"prefs-mobile": "Mobil Astellungen"
 }
