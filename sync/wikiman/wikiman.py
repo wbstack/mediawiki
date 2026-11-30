@@ -24,6 +24,9 @@ DESTINATION_YAMLFILE = f"{TARGET_DIR}/pacman.yaml"
 # TODO: This .github token should move to to top level
 GITHUB_TOKEN_FILE = f"{TARGET_DIR}/sync/.github"
 
+print()
+print('Running wikiman.py...')
+
 codebases = {}
 with open(SOURCE_YAMLFILE, "r") as filehandler:
     codebases = yaml.safe_load(filehandler)
@@ -44,6 +47,7 @@ def get_mediawiki_branch_from_version(version: str) -> str:
     return f"REL{version.replace('.', '_')}"
 
 def get_github_url_from_ref(github: Github, ref: str, repository: str):
+    print(f"Retrieving details for {repository}")
     repo = github.get_repo(repository)
     # Note: The library doesn't say that ref can be used here, but the Github API allows it.
     commit = repo.get_commit(sha=ref)
@@ -117,6 +121,9 @@ class FixedIndentingDumper(yaml.Dumper):
 
 mediawiki_branch = get_mediawiki_branch_from_version(mediawiki_version) # pylint: disable-msg=C0103
 remove_from_all = codebases.get('removeFromAll', [])
+
+print('Retrieving artifact details:')
+
 output: List[Dict] = [make_artifact_entry({
         'name': 'mediawiki',
         'repoName': 'wikimedia/mediawiki',
@@ -136,11 +143,14 @@ output += [
     for skin in skins
 ]
 
+print('All artifact details retrieved')
+print(f"Updating {DESTINATION_YAMLFILE}...")
+
 # write out to the lock.yaml file
 with open(DESTINATION_YAMLFILE, 'w') as outfile:
     yaml.dump(output, outfile, sort_keys=False, Dumper=FixedIndentingDumper, default_flow_style=False)
 
-print()
+# print()
 print(f"SUCCESS: {DESTINATION_YAMLFILE} has been updated")
 
 if remove_patches_reminder:
