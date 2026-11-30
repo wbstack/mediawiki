@@ -17,7 +17,7 @@ graph TD
   - If it is no longer required, remove it from `wikiman.yaml` and rerun `wikiman`.
   - Otherwise, keep it or update it so that it applies to the updated code.
 - Run `./bin/verify-wikiman-pacman-patches.sh` to check that the patch URLs in `wikiman.yaml` and `pacman.yaml` match (this is also done in .github/workflows/wikiman.validate.yml).
-- Run `./sync.sh`.
+- Run `./sync.sh -u` (`-u` to also do composer updates).
 
 ### sync.sh
 
