@@ -1,5 +1,5 @@
 - name: mediawiki
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki/zip/9518bfca3111f99542f4922956972a2ec4665faf
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki/zip/37ac383217fe68d35638150362e70f6b510086d4
   artifactLevel: 1
   destination: ./dist
   remove:
@@ -24,7 +24,7 @@
     - extensions/README
     - skins/README
 - name: RevisionSlider
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-RevisionSlider/zip/b54330703ae83bc27110e4b43db72de2fa4ff499
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-RevisionSlider/zip/da74c85acf85e610aef5bc7add9543f388c20271
   artifactLevel: 1
   destination: ./dist/extensions/RevisionSlider
   remove:
@@ -90,7 +90,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: ConfirmEdit
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-ConfirmEdit/zip/d928e440d7ad13b186a0b51aa584a225ad2f3351
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-ConfirmEdit/zip/67f2b36cc0ea1d9a5c47e51a9cf72f495c75cea3
   artifactLevel: 1
   destination: ./dist/extensions/ConfirmEdit
   remove:
@@ -112,7 +112,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: ConfirmAccount
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-ConfirmAccount/zip/6b185b65b0a212fac1f1c8d44df2fbfd3126d4c3
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-ConfirmAccount/zip/528edf8fc65f0dbaa430be1a51af499264fea155
   artifactLevel: 1
   destination: ./dist/extensions/ConfirmAccount
   remove:
@@ -222,7 +222,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: CirrusSearch
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-CirrusSearch/zip/62b0a72791e36401943e75253dfc3d38851d9545
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-CirrusSearch/zip/e62266b912a77d339e10f05fff5c70f707d40a89
   artifactLevel: 1
   destination: ./dist/extensions/CirrusSearch
   remove:
@@ -293,7 +293,7 @@
   patchUrls:
     - https://gerrit.wikimedia.org/r/changes/mediawiki%2Fextensions%2FWikibaseLexemeCirrusSearch~1120949/revisions/1/patch?download
 - name: UniversalLanguageSelector
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-UniversalLanguageSelector/zip/e13aec41acd84c6b88179dec9deb54839c06a519
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-UniversalLanguageSelector/zip/adfc04f636f91e9b7139a13947e360ad5fe4ff74
   artifactLevel: 1
   destination: ./dist/extensions/UniversalLanguageSelector
   remove:
@@ -337,7 +337,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: Gadgets
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Gadgets/zip/ad3796350baad061e585f2a82eb1431a1cfdb224
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Gadgets/zip/75a5a13dd02c5bf1a07425eeedb285bd72b5b39e
   artifactLevel: 1
   destination: ./dist/extensions/Gadgets
   remove:
@@ -403,7 +403,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: OAuth
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-OAuth/zip/47c0a6d205b2b7c259efbcb55db059d0f5d033ce
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-OAuth/zip/9045a6bb77b3172d01fd39b1f6e367ce0f43a558
   artifactLevel: 1
   destination: ./dist/extensions/OAuth
   remove:
@@ -427,7 +427,7 @@
   patchUrls:
     - https://gerrit.wikimedia.org/r/changes/mediawiki%2Fextensions%2FOAuth~1197610/revisions/2/patch?download
 - name: WikibaseLexeme
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-WikibaseLexeme/zip/385f197b7a834874b102953960f2062e790bcdc6
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-WikibaseLexeme/zip/97255553b1aba78c32c187570f8c134ca3101c24
   artifactLevel: 1
   destination: ./dist/extensions/WikibaseLexeme
   remove:
@@ -495,7 +495,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: Kartographer
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Kartographer/zip/eb6186f28b1d7b788cfb59aad1c8c893787a288e
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Kartographer/zip/e215c57f60d4d0bd2e8af441d32709b5da259687
   artifactLevel: 1
   destination: ./dist/extensions/Kartographer
   remove:
@@ -539,7 +539,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: Score
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Score/zip/71fe8ef6b35c436ec577edc11289f72548e57915
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Score/zip/9bcfd59561fe23a4d76df7db1989cbe0413dfbe5
   artifactLevel: 1
   destination: ./dist/extensions/Score
   remove:
@@ -583,7 +583,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: Scribunto
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Scribunto/zip/029be7afeee315134644287ab8e4ad0abdfb7b9b
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Scribunto/zip/4aef4c06a874fa7861ab4bf15bef49358b09d77c
   artifactLevel: 1
   destination: ./dist/extensions/Scribunto
   remove:
@@ -605,7 +605,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: Cite
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Cite/zip/6f5c7f9822cadeb5ef8aab86958601d10f7d02a5
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Cite/zip/d380e204b641ab8f6f9b1a047be90cb3173a328e
   artifactLevel: 1
   destination: ./dist/extensions/Cite
   remove:
@@ -671,7 +671,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: CodeMirror
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-CodeMirror/zip/77f996eb4b552fbb4f59be874d26c2570cbf71aa
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-CodeMirror/zip/979bb57796a3db8af028a7cd7a32b2c27cfb26bd
   artifactLevel: 1
   destination: ./dist/extensions/CodeMirror
   remove:
@@ -693,7 +693,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: WikiEditor
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-WikiEditor/zip/5a33aaaa8e370b3d2d8f64caca9fd242a5cf997c
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-WikiEditor/zip/f385e884fc5ed98aa877c446210bf509eb2972f0
   artifactLevel: 1
   destination: ./dist/extensions/WikiEditor
   remove:
@@ -737,7 +737,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: Echo
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Echo/zip/f6d697bd699652fd6c8196e06141e52fec2d025c
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-Echo/zip/f41743a9815c96cde81c7beebf3f21e7e64a1b49
   artifactLevel: 1
   destination: ./dist/extensions/Echo
   remove:
@@ -783,7 +783,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: TemplateData
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-TemplateData/zip/13cf3bae78fe5af051ca866dcda7d4e2ef5a9508
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-TemplateData/zip/289894dc64be5b1ac0a7495b4a0a87d975b4f4b1
   artifactLevel: 1
   destination: ./dist/extensions/TemplateData
   remove:
@@ -849,7 +849,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: MobileFrontend
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-MobileFrontend/zip/94c64a5191a02c72674688ea862331309cd3fe7d
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-MobileFrontend/zip/e4d9ea8afaef71787acb5a020751e068574eaac4
   artifactLevel: 1
   destination: ./dist/extensions/MobileFrontend
   remove:
@@ -893,7 +893,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: MultimediaViewer
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-MultimediaViewer/zip/8b7c26c9db72d4d2854fa73b5c4005efa733daa0
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-extensions-MultimediaViewer/zip/4b167d5278dde0709bbd68ef3c715de952bac5ac
   artifactLevel: 1
   destination: ./dist/extensions/MultimediaViewer
   remove:
@@ -1183,7 +1183,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: Vector
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-skins-Vector/zip/2ee2195747d8ad9bebce5c59b87764e4cc2698ea
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-skins-Vector/zip/f91514fbb5e6dd0c08dedf032e9835e956dab833
   artifactLevel: 1
   destination: ./dist/skins/Vector
   remove:
@@ -1249,7 +1249,7 @@
     - Gruntfile.js
     - Doxyfile
 - name: MinervaNeue
-  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-skins-MinervaNeue/zip/67ea6ed0d74cb069a2369262f3044d142f58b155
+  artifactUrl: https://codeload.github.com/wikimedia/mediawiki-skins-MinervaNeue/zip/26a8bf5ca18595fb1a2dabd2e3f72029e0c1c1a0
   artifactLevel: 1
   destination: ./dist/skins/MinervaNeue
   remove:
