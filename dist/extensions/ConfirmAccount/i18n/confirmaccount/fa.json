@@ -67,7 +67,7 @@
 	"confirmaccount-reject": "({{GENDER:$1|rejected}} by [[User:$1|$1]] on $3 at $4)",
 	"confirmaccount-rational": "اصول و دلایل داده شده به متقاضی:",
 	"confirmaccount-noreason": "(هیچ)",
-	"confirmaccount-autorej": "(این درخواست به دلیل عدم فعالیت به صورت خودکار رد شده است)",
+	"confirmaccount-autorej": "(این درخواست به‌دلیل عدم فعالیت به‌طور خودکار رد شده است)",
 	"confirmaccount-held": "({{GENDER:$1|marked}} \"on hold\" by [[User:$1|$1]] on $3 at $4)",
 	"confirmaccount-blockip": "بستن نشانی آی‌پی",
 	"confirmaccount-create": "تأیید (ایجاد حساب)",

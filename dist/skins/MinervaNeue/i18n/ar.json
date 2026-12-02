@@ -28,6 +28,7 @@
 		]
 	},
 	"minerva-last-modified-date": "آخر تعديل بتاريخ $1، في $2",
+	"minerva-watchlist-cta": "تتبع هذه الصفحة وجميع التغييرات عليها.",
 	"mobile-frontend-cookies-required": "إن ملفات تعريف الإرتباط (كوكيز) ضرورية لتغيير واجهة العرض; الرجاء تفعيل خاصية الاحتفاظ بهذه الملفات والمحاولة مرة أخرى.",
 	"mobile-frontend-editor-edit": "عدل",
 	"minerva-download": "تنزيل بصيغة PDF",
@@ -45,7 +46,7 @@
 	"mobile-frontend-main-menu-nearby": "بالقرب من هنا",
 	"mobile-frontend-main-menu-settings": "الإعدادات",
 	"mobile-frontend-main-menu-watchlist": "قائمة المراقبة",
-	"mobile-frontend-meta-data-issues": "مشاكل الصفحة",
+	"mobile-frontend-meta-data-issues": "مشكلات الصفحة",
 	"mobile-frontend-meta-data-issues-categories": "عن هذا التصنيف",
 	"mobile-frontend-meta-data-issues-header": "مشكلات الصفحة",
 	"minerva-meta-data-issues-section-header": "قضايا القسم",

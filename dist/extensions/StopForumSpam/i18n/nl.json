@@ -1,11 +1,17 @@
 {
 	"@metadata": {
 		"authors": [
+			"HanV",
+			"McDutchie",
 			"Siebrand",
-			"Southparkfan"
+			"Southparkfan",
+			"Vistaus"
 		]
 	},
+	"abusefilter-edit-builder-vars-sfs-blocked": "Of het IP-adres wordt geblokkeerd op basis van de lijst van stopforumspam.com ($1)",
+	"action-sfsblock-bypass": "IP-beperkingen van de uitbreiding StopForumSpam te omzeilen",
+	"right-sfsblock-bypass": "IP-beperkingen omzeilen van de uitbreiding StopForumSpam",
 	"stopforumspam-blocked": "Bewerken vanaf uw IP-adres ($1) is geblokkeerd omdat het recent is gebruikt voor spammen.",
-	"stopforumspam-desc": "Geeft beheerders de mogelijkheid om gegevens te sturen naar [https://stopforumspam.com/ stopforumspam.com]",
-	"stopforumspam-is-blocked": "Het IP-adres <strong>[https://stopforumspam.com/ipcheck/$1 $1]</strong> is geblokkeerd vanwege spammen."
+	"stopforumspam-desc": "Geeft beheerders de mogelijkheid om gegevens te sturen naar stopforumspam.com",
+	"stopforumspam-is-blocked": "Het IP-adres $1 is geblokkeerd vanwege spammen. Klik voor meer informatie op de volgende <strong>externe</strong> koppeling: <strong>[https://stopforumspam.com/ipcheck/$1 $1]</strong>. U verlaat dan  {{SITENAME}} en bezoekt stopforumspam.com, die gegevens van uw apparaat kunnen ophalen. Bekijk dus hun  [https://www.stopforumspam.com/privacy privacybeleid], [https://www.stopforumspam.com/gdpr GDPR kennisgeving] en [https://www.stopforumspam.com/legal gebruiksvorowaarden]."
 }

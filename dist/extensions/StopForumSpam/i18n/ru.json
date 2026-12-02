@@ -3,16 +3,20 @@
 		"authors": [
 			"DDPAT",
 			"Facenapalm",
+			"Fenixs-ru",
 			"Ice bulldog",
 			"Okras",
 			"Vlad5250",
-			"Wileyfoxyx"
+			"Wileyfoxyx",
+			"Yurina Tatiana",
+			"Vonavy",
+			"Shabe"
 		]
 	},
-	"abusefilter-edit-builder-vars-sfs-blocked": "Заблокирован ли IP-адрес в списке stopforumspam.com",
-	"action-sfsblock-bypass": "обход блокировок IP-адресов запрещён, выдаваемых расширением StopForumSpam",
-	"right-sfsblock-bypass": "Обходить блокировки IP-адресов, выдаваемых расширением StopForumSpam",
-	"stopforumspam-blocked": "Внесение правок с вашего IP-адреса ($1) было заблокировано, так как он недавно был использован для спама веб-сайтов.",
-	"stopforumspam-desc": "Интеграция с [https://stopforumspam.com/ stopforumspam.com]",
-	"stopforumspam-is-blocked": "IP-адрес <strong>[https://stopforumspam.com/ipcheck/$1 $1] </strong> был заблокирован за спам."
+	"abusefilter-edit-builder-vars-sfs-blocked": "Заблокирован ли IP-адрес в списке stopforumspam.com ($1)",
+	"action-sfsblock-bypass": "обойти ограничения IP, установленные расширением StopForumSpam",
+	"right-sfsblock-bypass": "Обход блокировок IP-адресов, установленных расширением StopForumSpam",
+	"stopforumspam-blocked": "Внесение правок с вашего IP-адреса ($1) было ограничено, так как он недавно был использован для спама веб-сайтов.",
+	"stopforumspam-desc": "Интеграция с stopforumspam.com",
+	"stopforumspam-is-blocked": "IP-адрес $1 был ограничен из-за спама. Для получения дополнительной информации вы можете нажать на следующую <strong>внешнюю</strong> ссылку: <strong>[https://stopforumspam.com/ipcheck/$1 $1]</strong> . Сделав это, вы покинете {{SITENAME}}, чтобы посетить stopforumspam.com, который может получать данные с вашего устройства. Пожалуйста, ознакомьтесь с их [https://www.stopforumspam.com/privacy политикой конфиденциальности], [https://www.stopforumspam.com/gdpr уведомлением GDPR] и [https://www.stopforumspam.com/legal условиями использования]."
 }

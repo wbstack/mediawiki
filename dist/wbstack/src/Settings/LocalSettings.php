@@ -486,6 +486,13 @@ $wgVirtualRestConfig[ 'modules' ][ 'parsoid' ] = array(
 $wgDefaultUserOptions[ 'visualeditor-editor' ] = 'visualeditor';
 
 # StopForumSpam
+// We can either get the IP list from stopforumspam.com which will keep being updated but depends on a 3rd party:
+// The source code says to "use gz files"
+// https://github.com/wbstack/mediawiki/blob/995cda2aa486e1c8a8c91739baf883dccc527bac/dist/extensions/StopForumSpam/includes/DenyListManager.php#L270
+$wgSFSIPListLocation = 'https://www.stopforumspam.com/downloads/listed_ip_30_ipv46_all.gz';
+// OR we host it somewhere in our cluster that updates from stopforumspam.com periodically
+// OR we bake it into the image but will have to update it somehow if we don't want it to go stale:
+// $wgSFSIPListLocation = "$IP/wbstack/data/listed_ip_30_ipv46_all";
 wfLoadExtension( 'StopForumSpam' );
 
 # SpamBlacklist

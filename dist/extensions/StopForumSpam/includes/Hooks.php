@@ -18,22 +18,34 @@
  * @file
  */
 
-namespace MediaWiki\StopForumSpam;
+namespace MediaWiki\Extension\StopForumSpam;
 
-use Html;
 use MediaWiki\Block\DatabaseBlock;
+use MediaWiki\Config\Config;
+use MediaWiki\Context\RequestContext;
 use MediaWiki\Hook\OtherBlockLogLinkHook;
+use MediaWiki\Html\Html;
 use MediaWiki\Logger\LoggerFactory;
 use MediaWiki\Permissions\Hook\GetUserPermissionsErrorsExpensiveHook;
-use RequestContext;
-use Title;
-use User;
+use MediaWiki\Title\Title;
+use MediaWiki\User\User;
 use Wikimedia\IPUtils;
 
 class Hooks implements
 	GetUserPermissionsErrorsExpensiveHook,
 	OtherBlockLogLinkHook
 {
+
+	/** @var Config */
+	private Config $config;
+
+	/**
+	 * @param Config $config
+	 */
+	public function __construct( Config $config ) {
+		$this->config = $config;
+	}
+
 	/**
 	 * Get an IP address for a User if possible
 	 *
@@ -41,10 +53,6 @@ class Hooks implements
 	 * @return bool|string IP address or false
 	 */
 	public static function getIPFromUser( User $user ) {
-		if ( $user->isAnon() ) {
-			return $user->getName();
-		}
-
 		$context = RequestContext::getMain();
 		if ( $context->getUser()->getName() === $user->getName() ) {
 			// Only use the main context if the users are the same
@@ -65,16 +73,14 @@ class Hooks implements
 	 * @return bool
 	 */
 	public function onGetUserPermissionsErrorsExpensive( $title, $user, $action, &$result ) {
-		global $wgSFSIPListLocation, $wgBlockAllowsUTEdit, $wgSFSReportOnly;
-
-		if ( !$wgSFSIPListLocation ) {
+		if ( !$this->config->get( 'SFSIPListLocation' ) ) {
 			// Not configured
 			return true;
 		}
 		if ( $action === 'read' ) {
 			return true;
 		}
-		if ( $wgBlockAllowsUTEdit && $title->equals( $user->getTalkPage() ) ) {
+		if ( $this->config->get( 'BlockAllowsUTEdit' ) && $title->equals( $user->getTalkPage() ) ) {
 			// Let a user edit their talk page
 			return true;
 		}
@@ -99,31 +105,37 @@ class Hooks implements
 		}
 
 		$denyListManager = DenyListManager::singleton();
-		if ( !$wgSFSReportOnly ) {
+		if ( !$this->config->get( 'SFSReportOnly' ) ) {
 			// enforce mode + ip not deny-listed = allow action
 			if ( !$denyListManager->isIpDenyListed( $ip ) || count( $exemptReasons ) > 0 ) {
 				return true;
 			}
-		} else {
+		} elseif (
+			$denyListManager->isIpDenyListed( $ip ) &&
+			count( $exemptReasons ) > 0
+		) {
 			// report-only mode + ip deny-listed = allow action and log
-			if ( $denyListManager->isIpDenyListed( $ip ) &&
-				 count( $exemptReasons ) > 0 ) {
-					$exemptReasonsStr = implode( ', ', $exemptReasons );
-					$logger->info(
-						$exemptReasonsStr,
-						[
-							'action' => $action,
-							'clientip' => $ip,
-							'title' => $title->getPrefixedText(),
-							'user' => $user->getName(),
-							'reportonly' => $wgSFSReportOnly
-						]
-					);
-			}
+			$exemptReasonsStr = implode( ', ', $exemptReasons );
+			$logger->info(
+				$exemptReasonsStr,
+				[
+					'action' => $action,
+					'clientip' => $ip,
+					'title' => $title->getPrefixedText(),
+					'user' => $user->getName(),
+					'reportonly' => $this->config->get( 'SFSReportOnly' )
+				]
+			);
+
+			return true;
+
+		} elseif ( !$denyListManager->isIpDenyListed( $ip ) ) {
+			// report-only mode + ip NOT deny-listed
+			return true;
 		}
 
 		// log blocked action, regardless of report-only mode
-		$blockVerb = ( $wgSFSReportOnly ) ? 'would have been' : 'was';
+		$blockVerb = ( $this->config->get( 'SFSReportOnly' ) ) ? 'would have been' : 'was';
 		$logger->info(
 			"{user} {$blockVerb} blocked by SFS from doing {action} "
 			. "by using {clientip} on \"{title}\".",
@@ -132,12 +144,12 @@ class Hooks implements
 				'clientip' => $ip,
 				'title' => $title->getPrefixedText(),
 				'user' => $user->getName(),
-				'reportonly' => $wgSFSReportOnly
+				'reportonly' => $this->config->get( 'SFSReportOnly' )
 			]
 		);
 
 		// final catch-all for report-only mode
-		if ( $wgSFSReportOnly ) {
+		if ( $this->config->get( 'SFSReportOnly' ) ) {
 			return true;
 		}
 
@@ -152,9 +164,10 @@ class Hooks implements
 	 * @return bool
 	 */
 	public function onOtherBlockLogLink( &$msg, $ip ) {
-		global $wgSFSIPListLocation;
-
-		if ( !$wgSFSIPListLocation ) {
+		if (
+			!$this->config->get( 'SFSIPListLocation' ) ||
+			$this->config->get( 'SFSReportOnly' )
+		) {
 			return true;
 		}
 

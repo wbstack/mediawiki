@@ -14,7 +14,8 @@
 			"Sp5uhe",
 			"ToSter",
 			"Woytecr",
-			"Wpedzich"
+			"Wpedzich",
+			"PanWor"
 		]
 	},
 	"confirmaccounts": "Potwierdź wniosek o założenie konta użytkownika",
@@ -93,7 +94,7 @@
 	"confirmaccount-wsum": "Witaj!",
 	"confirmaccount-email-subj": "Wniosek o założenie konta użytkownika w {{GRAMMAR:MS.lp|{{SITENAME}}}}",
 	"confirmaccount-email-body": "Złożony przez Ciebie w {{GRAMMAR:N.lp|{{SITENAME}}}} wniosek został zaakceptowany.\n\nNazwa użytkownika: $1\n\nHasło: $2\n\nZ uwagi na bezpieczeństwo użytkowania, przy pierwszym logowaniu zostaniesz poproszony o zmianę hasła.\nZaloguj się na stronie {{fullurl:Special:UserLogin}}.",
-	"confirmaccount-email-body2": "Twoja prośba o konto została przyjęta na {{SITENAME}}.\n\nNazwa: $1\n\nHasło: $2\n\n$3\n\nZ powodów bezpieczeństwa będziesz musiał zmienić hasło przy pierwszym logowaniu.\nBy się zalogować przejdź do {{fullurl:Special:UserLogin}}.",
+	"confirmaccount-email-body2": "Twoja prośba o konto została przyjęta w {{GRAMMAR:MS.lp|{{SITENAME}}}}.\n\nNazwa: $1\n\nHasło: $2\n\n$3\n\nZ powodów bezpieczeństwa musisz zmienić hasło przy pierwszym logowaniu.\nAby się zalogować, przejdź do {{fullurl:Special:UserLogin}}.",
 	"confirmaccount-email-body3": "Niestety złożony przez Ciebie w {{GRAMMAR:MS.lp|{{SITENAME}}}} wniosek o założenie konta „$1” został odrzucony.\n\nMożliwe przyczyny odrzucenia wniosku to:\nnie wypełniłeś prawidłowo wszystkich pól wniosku, nie udzieliłeś odpowiednio obszernej odpowiedzi, lub w inny sposób nie wypełniłeś wniosku zgodne z przyjętymi kryteriami.\nW serwisie na pewno odnajdziesz informacje, które pozwolą Ci dowiedzieć się więcej o zasadach zatwierdzania nowych kont użytkownika.",
 	"confirmaccount-email-body4": "Przepraszamy, Twoja prośba o konto „$1” została odrzucona na {{GRAMMAR:MS.lp|{{SITENAME}}}}.\n\n$2\n\nNa stronie mogą znajdować się listy kontaktowe, których możesz użyć aby dowiedzieć się więcej na temat polityki kont.",
 	"confirmaccount-email-body5": "Przed zatwierdzeniem złożonego przez Ciebie wniosku o konto „$1” w {{GRAMMAR:MS.lp|{{SITENAME}}}} musisz podać następujące informacje dodatkowe:\n\n$2\n\nJeśli chcesz dowiedzieć się więcej o zasadach tworzenia kont w serwisie, poszukaj informacji na jego stronach."
